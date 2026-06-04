@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  /* CivilPrep Brand Palette mapped from newindex.html style blocks */
+  --color-bg: #fcfbf9;
+  --color-surface: #ffffff;
+  --color-border-light: #e6e2da;
+  --color-border-dark: #c8c2b4;
+  
+  --color-text-main: #1a1814;
+  --color-text-muted: #6b6560;
+  --color-text-light: #9e9890;
+  
+  --color-brand-accent: #113f2b;
+  --color-brand-hover: #1a593e;
+  --color-brand-light: #edf5f0;
+  
+  --color-brand-saffron: #e8540a;
+  --color-brand-saffron-light: #fef2ec;
+  --color-brand-gold: #c69c3a;
+  --color-brand-gold-light: #fef9ec;
+
+  --radius-custom-lg: 16px;
+  --radius-custom-sm: 10px;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-hindi: 'Noto Sans Devanagari', sans-serif;
+
+  --animate-fade-in-up: fade-in-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-pulse-slow: pulse 1.2s infinite;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Layer base rule updates for custom theme */
+@layer base {
+  body {
+    @apply bg-bg text-text-main font-body antialiased selection:bg-brand-light;
+    min-height: 100vh;
+  }
+  .lang-hi {
+    font-family: var(--font-hindi);
+  }
+}
